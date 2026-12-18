@@ -4,217 +4,292 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10100f">
+<meta name="description" content="Choma Zone Grill, Moi Avenue Road, Naivasha. Great food, cold drinks, games and good company. Real flavor. Real fire. Real good.">
+<meta property="og:title" content="Choma Zone Grill | Naivasha">
+<meta property="og:description" content="Real flavor. Real fire. Real good. Food, drinks and entertainment in Naivasha.">
+<meta property="og:type" content="restaurant">
 <title>Choma Zone Grill | Real Flavor. Real Fire. Real Good.</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Choma Zone Grill",
+  "telephone": "+254725045572",
+  "email": "gregoryngemu2019@gmail.com",
+  "address": { "@type": "PostalAddress", "streetAddress": "Moi Avenue Road", "addressLocality": "Naivasha", "addressCountry": "KE" }
+}
+</script>
+
 <style>
 :root {
-  --bg: #10100f;
-  --panel: #191817;
-  --panel2: #22201e;
+  --bg: #0f0e0d;
+  --panel: #1a1816;
+  --panel2: #23201d;
   --orange: #f36b21;
-  --gold: #ffad50;
+  --gold: #ffb454;
   --red: #b92f17;
   --white: #fff;
-  --muted: #aaa39d;
+  --muted: #b0a8a1;
   --line: rgba(255,255,255,.1);
+  --radius: 8px;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--white); font-family: 'DM Sans', sans-serif; overflow-x: hidden; line-height: 1.6; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: var(--bg); color: var(--white); font-family: 'DM Sans', sans-serif; overflow-x: hidden; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; }
-.container { width: min(1160px, 90%); margin: auto; }
 img { width: 100%; display: block; object-fit: cover; }
+.container { width: min(1160px, 90%); margin: auto; }
+.orange { color: var(--orange); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-/* NAVIGATION */
-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(13,13,12,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(15px); }
-.nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; }
+/* HEADER */
+header { position: fixed; inset: 0 0 auto 0; z-index: 1000; background: rgba(15,14,13,.55); border-bottom: 1px solid transparent; backdrop-filter: blur(14px); transition: background .3s, border-color .3s; }
+header.scrolled { background: rgba(15,14,13,.94); border-color: var(--line); }
+.nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; }
 .brand { font-family: 'Oswald', sans-serif; font-size: 25px; line-height: 1; font-weight: 700; letter-spacing: 1px; }
 .brand span { color: var(--orange); }
-.brand small { display: block; font-family: 'DM Sans', sans-serif; color: #aaa; font-size: 8px; letter-spacing: 3px; margin-top: 6px; }
+.brand small { display: block; font-family: 'DM Sans', sans-serif; color: #aaa; font-size: 8px; letter-spacing: 3px; margin-top: 6px; font-weight: 500; }
 .nav-links { display: flex; align-items: center; gap: 26px; }
-.nav-links a { font-size: 12px; font-weight: 700; color: #ddd; transition: .25s; }
-.nav-links a:hover { color: var(--orange); }
-.nav-links .nav-button { background: var(--orange); color: #111; padding: 12px 18px; border-radius: 3px; }
-.menu-toggle { display: none; border: 0; color: white; background: none; font-size: 27px; cursor: pointer; }
+.nav-links a { font-size: 12px; font-weight: 700; letter-spacing: .5px; color: #ddd; transition: color .25s; position: relative; }
+.nav-links a:not(.nav-button)::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: var(--orange); transition: width .25s; }
+.nav-links a:not(.nav-button):hover, .nav-links a.active { color: var(--orange); }
+.nav-links a:not(.nav-button):hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links .nav-button { background: var(--orange); color: #111; padding: 12px 18px; border-radius: 4px; }
+.nav-links .nav-button:hover { background: var(--gold); }
+.menu-toggle { display: none; border: 0; color: white; background: none; font-size: 28px; cursor: pointer; padding: 4px 8px; }
 
-/* HERO */
+/* HERO (no photo — pure CSS fire glow) */
 .hero {
-  min-height: 760px;
-  display: flex;
-  align-items: center;
-  position: relative;
+  min-height: 100svh; min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.32) 100%),
-    url("IMG-20261218-WA0032.jpg") center/cover;
-  overflow: hidden;
+    radial-gradient(ellipse 60% 50% at 85% 100%, rgba(243,107,33,.38), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 100% 70%, rgba(185,47,23,.32), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 10% 0%, rgba(255,180,84,.08), transparent 70%),
+    #0f0e0d;
 }
-.hero::after { content: ""; position: absolute; width: 430px; height: 430px; right: -130px; bottom: -190px; background: var(--red); opacity: .3; filter: blur(150px); }
-.hero-content { position: relative; z-index: 2; padding-top: 90px; max-width: 750px; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 26px 26px; mask-image: linear-gradient(90deg, #000, transparent 75%); -webkit-mask-image: linear-gradient(90deg, #000, transparent 75%); }
+.ember { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px 3px rgba(243,107,33,.7); opacity: 0; animation: rise linear infinite; }
+.hero-content { position: relative; z-index: 2; padding: 110px 0 60px; max-width: 760px; }
 .eyebrow { color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 18px; }
-.hero h1 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: clamp(55px, 9vw, 105px); line-height: .98; font-weight: 700; letter-spacing: -1px; }
-.hero h1 span { color: var(--orange); }
-.hero-description { color: #ddd; max-width: 530px; margin: 27px 0 32px; font-size: 15px; }
+.hero h1 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: clamp(54px, 10vw, 112px); line-height: .98; font-weight: 700; letter-spacing: -1px; }
+.hero h1 span { color: var(--orange); text-shadow: 0 0 40px rgba(243,107,33,.45); }
+.hero-description { color: #ddd; max-width: 520px; margin: 26px 0 32px; font-size: 16px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 23px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border-radius: 3px; transition: .3s; cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 15px 24px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border-radius: 4px; transition: .3s; cursor: pointer; border: 0; }
 .btn-primary { color: #111; background: var(--orange); }
 .btn-primary:hover { background: var(--gold); transform: translateY(-3px); }
-.btn-outline { border: 1px solid rgba(255,255,255,.45); color: white; }
-.btn-outline:hover { border-color: var(--orange); color: var(--orange); }
-.hero-bottom { margin-top: 65px; display: flex; gap: 35px; flex-wrap: wrap; }
+.btn-outline { border: 1px solid rgba(255,255,255,.4); color: white; background: transparent; }
+.btn-outline:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-3px); }
+.hero-bottom { margin-top: 60px; display: flex; gap: 35px; flex-wrap: wrap; }
 .hero-stat { border-left: 2px solid var(--orange); padding-left: 13px; }
-.hero-stat strong { display: block; font-family: 'Oswald', sans-serif; font-size: 19px; }
+.hero-stat strong { display: block; font-family: 'Oswald', sans-serif; font-size: 19px; letter-spacing: .5px; }
 .hero-stat small { color: #aaa; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
 
-/* GENERAL SECTIONS */
+/* MARQUEE */
+.marquee { background: var(--orange); color: #111; overflow: hidden; white-space: nowrap; padding: 13px 0; font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; }
+.marquee-track { display: inline-flex; gap: 40px; animation: scroll 28s linear infinite; padding-left: 40px; }
+.marquee-track span::after { content: "✦"; margin-left: 40px; opacity: .6; }
+
+/* SECTIONS */
 section { padding: 100px 0; }
 .section-head { margin-bottom: 42px; }
 .section-head h2 { font-family: 'Oswald', sans-serif; font-size: clamp(35px, 5vw, 58px); text-transform: uppercase; line-height: 1.05; }
-.section-head p { color: var(--muted); max-width: 570px; font-size: 14px; margin-top: 14px; }
+.section-head p { color: var(--muted); max-width: 570px; font-size: 15px; margin-top: 14px; }
 .section-head.center { text-align: center; }
 .section-head.center p { margin-left: auto; margin-right: auto; }
-.orange { color: var(--orange); }
 
-/* ABOUT */
-.about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 60px; align-items: center; }
-.about-photo { min-height: 450px; position: relative; overflow: hidden; border-radius: 5px; background: #292522; }
-.about-photo img { height: 450px; object-position: center; }
-.photo-caption { position: absolute; left: 18px; bottom: 18px; padding: 12px 17px; background: rgba(0,0,0,.8); border-left: 3px solid var(--orange); font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+/* ABOUT (typographic, no photo) */
+.about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
+.about-badge { position: relative; border-radius: var(--radius); padding: 50px 38px; min-height: 400px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: linear-gradient(160deg, #2c1a11, #14110f 70%); border: 1px solid rgba(243,107,33,.35); }
+.about-badge::before { content: "🔥"; position: absolute; top: 24px; right: 28px; font-size: 54px; filter: drop-shadow(0 0 20px rgba(243,107,33,.7)); }
+.about-badge::after { content: ""; position: absolute; width: 280px; height: 280px; left: -90px; bottom: -120px; background: var(--orange); opacity: .22; filter: blur(80px); }
+.about-badge strong { position: relative; z-index: 1; font-family: 'Oswald', sans-serif; font-size: clamp(34px, 5vw, 50px); line-height: 1.05; text-transform: uppercase; }
+.about-badge span { position: relative; z-index: 1; margin-top: 14px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
 .about-copy h2 { font-family: 'Oswald', sans-serif; font-size: clamp(38px, 5vw, 58px); text-transform: uppercase; line-height: 1.05; }
-.about-copy p { color: var(--muted); font-size: 14px; margin: 20px 0; }
+.about-copy p { color: var(--muted); font-size: 15px; margin: 20px 0; }
 .features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
-.feature { background: var(--panel); padding: 16px; border-left: 3px solid var(--orange); font-size: 12px; font-weight: 700; }
+.feature { background: var(--panel); padding: 16px; border-left: 3px solid var(--orange); font-size: 13px; font-weight: 700; border-radius: 0 4px 4px 0; transition: .25s; }
+.feature:hover { background: var(--panel2); transform: translateX(4px); }
 
 /* MENU */
-.menu-section { background: radial-gradient(circle at 90% 10%, rgba(243,107,33,.08), transparent 35%), #171615; }
+.menu-section { background: radial-gradient(circle at 90% 10%, rgba(243,107,33,.09), transparent 35%), #151413; }
 .menu-top { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 35px; }
 .menu-top .section-head { margin: 0; }
-.menu-search { width: 260px; max-width: 100%; padding: 13px 15px; color: white; background: #252321; border: 1px solid #45413c; border-radius: 3px; outline: none; font-size: 13px; }
+.menu-search { width: 270px; max-width: 100%; padding: 14px 16px; color: white; background: #252321; border: 1px solid #45413c; border-radius: 4px; outline: none; font-size: 14px; }
 .menu-search:focus { border-color: var(--orange); }
 .menu-tabs { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 15px; margin-bottom: 25px; scrollbar-width: thin; scrollbar-color: var(--orange) #282522; }
-.menu-tab { flex-shrink: 0; padding: 12px 17px; background: #242220; border: 1px solid #393532; color: #ddd; border-radius: 3px; cursor: pointer; font-size: 11px; font-weight: 800; text-transform: uppercase; transition: .25s; }
+.menu-tab { flex-shrink: 0; padding: 12px 17px; background: #242220; border: 1px solid #393532; color: #ddd; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: 800; text-transform: uppercase; transition: .25s; }
 .menu-tab:hover, .menu-tab.active { background: var(--orange); border-color: var(--orange); color: #111; }
-.menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-.menu-card { background: linear-gradient(145deg, #25221f, #191817); border: 1px solid rgba(255,255,255,.08); border-radius: 5px; padding: 24px; min-height: 175px; position: relative; overflow: hidden; transition: .3s; animation: fadeIn .3s ease; }
-.menu-card:hover { transform: translateY(-5px); border-color: rgba(243,107,33,.55); }
-.menu-card::after { content: ""; width: 100px; height: 100px; position: absolute; right: -45px; bottom: -50px; background: var(--orange); opacity: .1; filter: blur(35px); }
-.menu-icon { width: 39px; height: 39px; display: grid; place-items: center; background: rgba(243,107,33,.13); color: var(--orange); border-radius: 4px; font-size: 19px; margin-bottom: 17px; }
-.menu-card h3 { font-family: 'Oswald', sans-serif; font-size: 21px; text-transform: uppercase; margin-bottom: 8px; }
-.menu-card p { font-size: 12px; color: var(--muted); max-width: 280px; }
-.menu-card .price { color: var(--gold); font-size: 15px; font-weight: 800; margin-top: 13px; }
-.menu-card .ask { display: inline-block; color: var(--orange); font-size: 11px; font-weight: 800; margin-top: 15px; letter-spacing: 1px; }
-.menu-card.featured { border-color: var(--orange); background: linear-gradient(145deg, #402317, #201915); }
-.menu-card.featured .menu-icon { background: var(--orange); color: #111; }
+.menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; align-items: start; }
+.menu-card { background: linear-gradient(145deg, #25221f, #191817); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 26px; min-height: 190px; position: relative; overflow: hidden; transition: .3s; display: flex; flex-direction: column; }
+.menu-card:hover { transform: translateY(-5px); border-color: rgba(243,107,33,.55); box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+.menu-card::after { content: ""; width: 100px; height: 100px; position: absolute; right: -45px; bottom: -50px; background: var(--orange); opacity: .12; filter: blur(35px); pointer-events: none; }
+.menu-card.hidden { display: none; }
+.menu-icon { width: 42px; height: 42px; display: grid; place-items: center; background: rgba(243,107,33,.13); border-radius: 6px; font-size: 20px; margin-bottom: 16px; }
+.menu-card h3 { font-family: 'Oswald', sans-serif; font-size: 22px; text-transform: uppercase; margin-bottom: 8px; }
+.menu-card p { font-size: 13px; color: var(--muted); max-width: 290px; }
+.menu-card .price { color: var(--gold); font-size: 17px; font-weight: 800; margin-top: 12px; }
+.menu-card .ask { display: inline-block; color: var(--orange); font-size: 11px; font-weight: 800; margin-top: auto; padding-top: 16px; letter-spacing: 1px; }
+.menu-card .ask:hover { color: var(--gold); }
+.menu-card.featured { border-color: var(--orange); background: linear-gradient(145deg, #442616, #1f1813); }
+.menu-card.featured .menu-icon { background: var(--orange); }
+.tag { position: absolute; top: 16px; right: 16px; background: var(--orange); color: #111; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; padding: 4px 9px; border-radius: 20px; text-transform: uppercase; }
 .menu-empty { display: none; text-align: center; padding: 35px 15px; color: var(--muted); }
-.menu-footnote { color: #777; font-size: 11px; margin-top: 24px; }
+.menu-footnote { color: #837c76; font-size: 12px; margin-top: 24px; }
 
-/* EXPERIENCE */
+/* MENU BLOCKS */
+.menu-block { background: linear-gradient(145deg, #25221f, #191817); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 26px; transition: border-color .3s; }
+.menu-block:hover { border-color: rgba(243,107,33,.45); }
+.menu-block.wide { grid-column: span 2; }
+.menu-block.hidden, .menu-block [hidden] { display: none !important; }
+.mb-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px solid var(--orange); }
+.mb-head .menu-icon { margin: 0; flex-shrink: 0; }
+.mb-head h3 { font-family: 'Oswald', sans-serif; font-size: 24px; text-transform: uppercase; letter-spacing: .5px; margin: 0; }
+.grp h4 { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin: 4px 0 8px; }
+.grp h4:empty { display: none; }
+.menu-block ul { list-style: none; }
+.grp li { display: flex; align-items: baseline; gap: 8px; padding: 6.5px 0; font-size: 14px; color: #e8e3de; }
+.grp li .d { flex: 1; border-bottom: 1px dotted rgba(255,255,255,.22); transform: translateY(-3px); min-width: 12px; }
+.grp li .p { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 36px; align-items: start; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 34px; align-items: start; }
+.plats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.platter { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; padding: 18px; }
+.pl-top { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.pl-top h4 { font-family: 'Oswald', sans-serif; font-size: 20px; text-transform: uppercase; }
+.pl-price { align-self: flex-start; background: var(--orange); color: #111; font-weight: 800; font-size: 13px; padding: 4px 11px; border-radius: 20px; }
+.platter li { font-size: 13px; color: var(--muted); padding: 4px 0 4px 16px; position: relative; }
+.platter li::before { content: "•"; color: var(--orange); position: absolute; left: 2px; }
+.menu-block.featured { border-color: var(--orange); background: linear-gradient(135deg, #4a2817, #1f1813); }
+.fm { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.fm p { color: #e5dcd5; font-size: 14px; flex: 1 1 240px; }
+.fm-price { font-family: 'Oswald', sans-serif; font-size: 40px; color: var(--gold); font-weight: 700; }
+.menu-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 26px; padding: 20px 24px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.menu-cta p { font-size: 14px; color: var(--muted); }
+@media (max-width: 850px) { .cols3 { grid-template-columns: 1fr 1fr; } .plats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .menu-grid { grid-template-columns: 1fr; } .menu-block.wide { grid-column: auto; } .cols2, .cols3, .plats { grid-template-columns: 1fr; } .menu-block { padding: 20px; } }
+
+/* EXPERIENCE (icon cards, no photos) */
 .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.experience-card { background: var(--panel); border-radius: 5px; overflow: hidden; transition: .3s; }
-.experience-card:hover { transform: translateY(-5px); }
-.experience-card img { height: 235px; object-position: center; }
-.experience-card-content { padding: 23px; }
-.experience-card h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 23px; margin-bottom: 8px; }
-.experience-card p { font-size: 13px; color: var(--muted); }
+.experience-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 28px; transition: .3s; position: relative; overflow: hidden; }
+.experience-card:hover { transform: translateY(-6px); border-color: rgba(243,107,33,.5); }
+.experience-card::before { content: attr(data-num); position: absolute; right: 18px; top: 6px; font-family: 'Oswald', sans-serif; font-size: 80px; font-weight: 700; color: rgba(255,255,255,.04); line-height: 1; }
+.exp-icon { width: 56px; height: 56px; display: grid; place-items: center; font-size: 26px; border-radius: 12px; background: rgba(243,107,33,.14); margin-bottom: 22px; }
+.experience-card h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 24px; margin-bottom: 8px; }
+.experience-card p { font-size: 14px; color: var(--muted); }
 
 /* GALLERY */
-.gallery-section { background: #171615; }
+.gallery-section { background: #151413; }
 .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
-.gallery-tile { position: relative; border-radius: 4px; overflow: hidden; background: #292522; cursor: pointer; border: 0; padding: 0; text-align: left; }
-.gallery-tile img { height: 220px; transition: transform .35s ease; }
-.gallery-tile:hover img { transform: scale(1.04); }
-.gallery-tile.wide { grid-column: span 2; }
-.gallery-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 12px; font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+.gallery-tile { position: relative; border-radius: 6px; overflow: hidden; background: linear-gradient(135deg, #2a2521, #1b1917); cursor: zoom-in; border: 0; padding: 0; text-align: left; color: inherit; aspect-ratio: 4/3; }
+.gallery-tile.wide { grid-column: span 2; aspect-ratio: auto; }
+.gallery-tile img { height: 100%; position: absolute; inset: 0; transition: transform .45s ease; }
+.gallery-tile:hover img { transform: scale(1.06); }
+.gallery-tile::after { content: "⤢"; position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; display: grid; place-items: center; background: rgba(0,0,0,.6); border-radius: 50%; font-size: 15px; opacity: 0; transition: .3s; }
+.gallery-tile:hover::after, .gallery-tile:focus-visible::after { opacity: 1; }
+.gallery-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 13px 10px; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.88)); }
+.gallery-tile.broken img { display: none; }
+.gallery-tile.broken::before { content: "📷"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; opacity: .35; }
 
 /* LIGHTBOX */
-.lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; padding: 20px; }
+.lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.94); display: none; align-items: center; justify-content: center; padding: 20px; }
 .lightbox.open { display: flex; }
-.lightbox-inner { position: relative; max-width: 960px; width: 100%; }
-.lightbox-inner img { max-height: 78vh; width: 100%; object-fit: contain; border-radius: 4px; background: #0d0d0c; }
-.lightbox-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: #ddd; font-size: 13px; }
-.lightbox-close { background: var(--orange); color: #111; border: 0; padding: 8px 14px; font-weight: 800; border-radius: 3px; cursor: pointer; }
+.lightbox-inner { position: relative; max-width: 1000px; width: 100%; }
+.lightbox-inner img { max-height: 78vh; width: 100%; object-fit: contain; border-radius: 4px; touch-action: pan-y; }
+.lightbox-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: #ddd; font-size: 13px; gap: 12px; }
+.lb-btn { background: var(--orange); color: #111; border: 0; padding: 9px 15px; font-weight: 800; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.lb-nav { position: absolute; top: 40%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 22px; cursor: pointer; transition: .2s; }
+.lb-nav:hover { background: var(--orange); color: #111; }
+.lb-prev { left: 8px; } .lb-next { right: 8px; }
 
-/* ENTERTAINMENT */
-.entertainment {
-  text-align: center;
-  background:
-    linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.86)),
-    url("IMG-20261218-WA0035.jpg") center/cover;
-}
+/* ENTERTAINMENT (no photo) */
+.entertainment { text-align: center; background: radial-gradient(ellipse 70% 90% at 50% 100%, rgba(243,107,33,.2), transparent 70%), #0c0b0a; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .entertainment .section-head { max-width: 720px; margin: 0 auto 38px; }
 .entertainment-points { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; }
-.entertainment-points span { padding: 15px 22px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.07); font-size: 12px; font-weight: 800; border-radius: 3px; }
+.entertainment-points span { padding: 15px 22px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.05); font-size: 12px; font-weight: 800; border-radius: 40px; transition: .25s; }
+.entertainment-points span:hover { border-color: var(--orange); color: var(--orange); }
 
 /* CONTACT */
 .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 25px; }
-.contact-card { background: var(--panel); border: 1px solid var(--line); padding: 30px; border-radius: 5px; }
-.contact-card h3 { font-family: 'Oswald', sans-serif; font-size: 28px; text-transform: uppercase; margin-bottom: 20px; }
-.contact-line { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 13px; color: #ddd; overflow-wrap: anywhere; }
+.contact-card { background: var(--panel); border: 1px solid var(--line); padding: 30px; border-radius: var(--radius); }
+.contact-card h3 { font-family: 'Oswald', sans-serif; font-size: 28px; text-transform: uppercase; margin-bottom: 14px; }
+.contact-line { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: #ddd; overflow-wrap: anywhere; }
 .contact-line strong { display: block; color: var(--orange); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
 .contact-line a:hover { color: var(--orange); }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
-.map-frame { width: 100%; min-height: 370px; border: 0; border-radius: 5px; filter: grayscale(.8); }
+.map-frame { width: 100%; height: 100%; min-height: 370px; border: 0; border-radius: var(--radius); filter: grayscale(.85) invert(.92) contrast(.9); }
 
 /* FOOTER */
-footer { padding: 45px 0; background: #080808; border-top: 1px solid var(--line); }
+footer { padding: 45px 0; background: #080807; border-top: 1px solid var(--line); }
 .footer-content { display: flex; align-items: center; justify-content: space-between; gap: 25px; flex-wrap: wrap; }
-.footer-text { color: #777; font-size: 11px; margin-top: 10px; }
+.footer-text { color: #837c76; font-size: 11px; margin-top: 10px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; color: #aaa; font-size: 11px; font-weight: 700; }
 .footer-links a:hover { color: var(--orange); }
 
 /* FLOATING WHATSAPP */
-.whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 900; display: flex; align-items: center; gap: 9px; padding: 14px 19px; background: #25d366; color: #071b0e; font-size: 12px; font-weight: 800; border-radius: 40px; box-shadow: 0 5px 25px rgba(0,0,0,.4); transition: .3s; }
+.whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 900; display: flex; align-items: center; gap: 9px; padding: 14px 19px; background: #25d366; color: #071b0e; font-size: 12px; font-weight: 800; border-radius: 40px; box-shadow: 0 5px 25px rgba(0,0,0,.45); transition: .3s; }
 .whatsapp:hover { transform: translateY(-4px); }
+.whatsapp i { width: 9px; height: 9px; border-radius: 50%; background: #071b0e; animation: pulse 1.8s infinite; }
 
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
 
-@media(max-width: 960px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
-@media(max-width: 850px) {
+@keyframes scroll { to { transform: translateX(-50%); } }
+@keyframes rise { 0% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translateY(-85vh) translateX(40px); opacity: 0; } }
+@keyframes pulse { 50% { opacity: .3; } }
+
+@media (max-width: 960px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 850px) {
   .menu-toggle { display: block; }
-  .nav-links { display: none; position: absolute; top: 78px; left: 0; width: 100%; background: #111; padding: 25px 5%; flex-direction: column; align-items: flex-start; border-bottom: 1px solid var(--line); }
+  .nav-links { display: none; position: absolute; top: 76px; left: 0; width: 100%; background: #111; padding: 25px 5%; flex-direction: column; align-items: flex-start; border-bottom: 1px solid var(--line); }
   .nav-links.show { display: flex; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
-  .menu-grid, .experience-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-badge { min-height: 260px; padding: 36px 28px; }
+  .experience-grid { grid-template-columns: repeat(2, 1fr); }
   .menu-top { align-items: flex-start; flex-direction: column; }
   .menu-search { width: 100%; }
 }
-@media(max-width: 560px) {
+@media (max-width: 560px) {
   section { padding: 72px 0; }
-  .hero { min-height: 720px; }
-  .hero h1 { font-size: 59px; }
+  .hero h1 { font-size: 56px; }
   .hero-bottom { gap: 18px; }
-  .menu-grid, .experience-grid { grid-template-columns: 1fr; }
-  .gallery-grid { grid-template-columns: 1fr 1fr; }
-  .gallery-tile.wide { grid-column: span 2; }
-  .gallery-tile img { height: 155px; }
-  .features { grid-template-columns: 1fr 1fr; }
-  .about-photo, .about-photo img { min-height: 300px; height: 300px; }
+  .experience-grid { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; }
   .footer-content { align-items: flex-start; flex-direction: column; }
   .whatsapp { right: 12px; bottom: 12px; }
+  .lb-nav { top: auto; bottom: -58px; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<header id="siteHeader">
   <div class="container nav">
     <a href="#home" class="brand">
       CHOMA <span>ZONE GRILL</span>
       <small>REAL FLAVOR. REAL FIRE. REAL GOOD.</small>
     </a>
-    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav-links" id="navLinks">
-      <a href="#home" onclick="closeMenu()">Home</a>
-      <a href="#about" onclick="closeMenu()">Our Story</a>
-      <a href="#menu" onclick="closeMenu()">Menu</a>
-      <a href="#experience" onclick="closeMenu()">Experience</a>
-      <a href="#gallery" onclick="closeMenu()">Gallery</a>
-      <a href="#contact" class="nav-button" onclick="closeMenu()">Contact Us</a>
+      <a href="#home">Home</a>
+      <a href="#about">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#experience">Experience</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact" class="nav-button">Contact Us</a>
     </nav>
   </div>
 </header>
@@ -226,10 +301,7 @@ footer { padding: 45px 0; background: #080808; border-top: 1px solid var(--line)
     <div class="hero-content">
       <div class="eyebrow">Welcome to Choma Zone Grill · Naivasha</div>
       <h1>REAL FLAVOR.<br>REAL <span>FIRE.</span><br>REAL GOOD.</h1>
-      <p class="hero-description">
-        Great food. Good company. An atmosphere worth coming back for.
-        Discover a place to eat, relax and enjoy every moment.
-      </p>
+      <p class="hero-description">Great food. Good company. An atmosphere worth coming back for. Discover a place to eat, relax and enjoy every moment.</p>
       <div class="hero-actions">
         <a href="#menu" class="btn btn-primary">Explore Our Menu ↗</a>
         <a href="#contact" class="btn btn-outline">Find Us</a>
@@ -241,24 +313,32 @@ footer { padding: 45px 0; background: #080808; border-top: 1px solid var(--line)
       </div>
     </div>
   </div>
+  <div id="embers" aria-hidden="true"></div>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Nyama Choma</span><span>Cold Drinks</span><span>Good Company</span><span>Games &amp; Screens</span><span>Naivasha</span>
+    <span>Nyama Choma</span><span>Cold Drinks</span><span>Good Company</span><span>Games &amp; Screens</span><span>Naivasha</span>
+  </div>
+</div>
 
 <section id="about">
   <div class="container about-grid">
-    <div class="about-photo">
-      <img src="IMG-20261218-WA0037.jpg" alt="Choma Zone Grill premises">
-      <div class="photo-caption">THE CHOMA ZONE EXPERIENCE</div>
+    <div class="about-badge reveal">
+      <strong>The Choma<br>Zone<br>Experience</strong>
+      <span>Moi Avenue Road · Naivasha</span>
     </div>
-    <div class="about-copy">
+    <div class="about-copy reveal">
       <div class="eyebrow">More than just a meal</div>
       <h2>GOOD FOOD.<br><span class="orange">GREAT MOMENTS.</span></h2>
       <p>At Choma Zone Grill, every visit is an opportunity to enjoy good food, relax and make memories.</p>
       <p>Whether you're meeting friends, enjoying a family outing or catching up over a meal, there's a place for you here.</p>
       <div class="features">
-        <div class="feature">Freshly Prepared Food</div>
-        <div class="feature">Relaxed Atmosphere</div>
-        <div class="feature">Great Company</div>
-        <div class="feature">Entertainment</div>
+        <div class="feature">🍖 Freshly Prepared Food</div>
+        <div class="feature">🌿 Relaxed Atmosphere</div>
+        <div class="feature">🤝 Great Company</div>
+        <div class="feature">🎮 Entertainment</div>
       </div>
     </div>
   </div>
@@ -266,18 +346,18 @@ footer { padding: 45px 0; background: #080808; border-top: 1px solid var(--line)
 
 <section class="menu-section" id="menu">
   <div class="container">
-    <div class="menu-top">
+    <div class="menu-top reveal">
       <div class="section-head">
         <div class="eyebrow">Made to satisfy</div>
         <h2>EXPLORE OUR <span class="orange">MENU.</span></h2>
-        <p>Find something to enjoy. Choose a category or search the menu.</p>
+        <p>Our full menu with prices. Choose a category or search for a dish.</p>
       </div>
-      <input type="search" class="menu-search" id="menuSearch" placeholder="Search menu categories..." aria-label="Search menu">
+      <input type="search" class="menu-search" id="menuSearch" placeholder="Search the menu e.g. chips, tilapia..." aria-label="Search menu">
     </div>
 
-    <div class="menu-tabs" id="menuTabs">
-      <button class="menu-tab active" data-category="all">All Categories</button>
-      <button class="menu-tab" data-category="breakfast">Breakfast & Hot Drinks</button>
+    <div class="menu-tabs" id="menuTabs" role="tablist">
+      <button class="menu-tab active" data-category="all">All</button>
+      <button class="menu-tab" data-category="breakfast">Breakfast &amp; Hot Drinks</button>
       <button class="menu-tab" data-category="sandwiches">Sandwiches</button>
       <button class="menu-tab" data-category="bitings">Bitings</button>
       <button class="menu-tab" data-category="soups">Soups</button>
@@ -288,96 +368,45 @@ footer { padding: 45px 0; background: #080808; border-top: 1px solid var(--line)
     </div>
 
     <div class="menu-grid" id="menuGrid">
-      <article class="menu-card" data-category="breakfast">
-        <div class="menu-icon">☕</div>
-        <h3>Breakfast & Hot Drinks</h3>
-        <p>Start your day with something delicious from our breakfast and hot drinks selection.</p>
-        <a class="ask" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20please%20share%20your%20breakfast%20and%20hot%20drinks%20menu.">ASK ABOUT THIS CATEGORY ↗</a>
-      </article>
-      <article class="menu-card" data-category="sandwiches">
-        <div class="menu-icon">🥪</div>
-        <h3>Sandwiches</h3>
-        <p>Explore the sandwich selection available at Choma Zone Grill.</p>
-        <a class="ask" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20please%20share%20your%20sandwiches%20menu.">ASK ABOUT THIS CATEGORY ↗</a>
-      </article>
-      <article class="menu-card" data-category="bitings">
-        <div class="menu-icon">🍟</div>
-        <h3>Bitings</h3>
-        <p>Something to enjoy as you relax, catch up and spend time together.</p>
-        <a class="ask" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20please%20share%20your%20bitings%20menu.">ASK ABOUT THIS CATEGORY ↗</a>
-      </article>
-      <article class="menu-card" data-category="soups">
-        <div class="menu-icon">🥣</div>
-        <h3>Soups</h3>
-        <p>Discover the soup options available on our menu.</p>
-        <a class="ask" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20please%20share%20your%20soups%20menu.">ASK ABOUT THIS CATEGORY ↗</a>
-      </article>
-      <article class="menu-card featured" data-category="main">
-        <div class="menu-icon">🔥</div>
-        <h3>Full Mbuzi</h3>
-        <p>A featured item from the supplied menu. Contact the restaurant for availability.</p>
-        <div class="price">KES 22,000</div>
-        <a class="ask" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20I%27d%20like%20to%20enquire%20about%20the%20Full%20Mbuzi.">ENQUIRE ON WHATSAPP ↗</a>
-      </article>
-      <article class="menu-card" data-category="main">
-        <div class="menu-icon">🍖</div>
-        <h3>Main Dishes</h3>
-        <p>Discover the main meals and grill selections available.</p>
-        <a class="ask" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20please%20share%20your%20main%20dishes%20menu.">ASK ABOUT THIS CATEGORY ↗</a>
-      </article>
-      <article class="menu-card" data-category="accompaniments">
-        <div class="menu-icon">🍽️</div>
-        <h3>Accompaniments</h3>
-        <p>Find the sides and accompaniments to complete your meal.</p>
-        <a class="ask" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20please%20share%20your%20accompaniments%20menu.">ASK ABOUT THIS CATEGORY ↗</a>
-      </article>
-      <article class="menu-card" data-category="platters">
-        <div class="menu-icon">🍗</div>
-        <h3>Platters</h3>
-        <p>Explore the platter options available for sharing.</p>
-        <a class="ask" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20please%20share%20your%20platters%20menu.">ASK ABOUT THIS CATEGORY ↗</a>
-      </article>
-      <article class="menu-card" data-category="drinks">
-        <div class="menu-icon">🥤</div>
-        <h3>Soft Drinks</h3>
-        <p>Explore the refreshing drinks available to accompany your meal.</p>
-        <a class="ask" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20please%20share%20your%20soft%20drinks%20menu.">ASK ABOUT THIS CATEGORY ↗</a>
-      </article>
-    </div>
+<article class="menu-block " data-category="breakfast"><header class="mb-head"><span class="menu-icon">☕</span><h3>Breakfast</h3></header><div class="cols2"><div class="grp"><h4>Hot Beverages</h4><ul><li><span class="n">African Tea</span><span class="d"></span><span class="p">150</span></li><li><span class="n">Coffee: White</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Coffee: Black</span><span class="d"></span><span class="p">150</span></li><li><span class="n">Tea Masala</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Hot Milk</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Green Tea</span><span class="d"></span><span class="p">150</span></li><li><span class="n">Milo</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Hot Chocolate</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Espresso</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Cappuccino</span><span class="d"></span><span class="p">300</span></li><li><span class="n">Café Latte</span><span class="d"></span><span class="p">300</span></li><li><span class="n">Macchiato Double</span><span class="d"></span><span class="p">300</span></li></ul></div><div class="grp"><h4>Snacks</h4><ul><li><span class="n">Samosa Pair</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Sausage Pair</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Pancakes</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Fried Eggs</span><span class="d"></span><span class="p">150</span></li><li><span class="n">Spanish Omelette</span><span class="d"></span><span class="p">250</span></li><li><span class="n">Plain Toast</span><span class="d"></span><span class="p">100</span></li></ul></div></div></article>
+<article class="menu-block " data-category="sandwiches"><header class="mb-head"><span class="menu-icon">🥪</span><h3>Sandwich</h3></header><div class="grp"><h4></h4><ul><li><span class="n">Club Sandwich</span><span class="d"></span><span class="p">450</span></li><li><span class="n">Beef Burger</span><span class="d"></span><span class="p">450</span></li><li><span class="n">Chicken Tikka Burger</span><span class="d"></span><span class="p">600</span></li><li><span class="n">Vegetable Sandwich</span><span class="d"></span><span class="p">300</span></li></ul></div></article>
+<article class="menu-block " data-category="bitings"><header class="mb-head"><span class="menu-icon">🍟</span><h3>Bitings</h3></header><div class="grp"><h4></h4><ul><li><span class="n">Chicken Wings</span><span class="d"></span><span class="p">700</span></li><li><span class="n">Choma Sausage</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Mutura</span><span class="d"></span><span class="p">150</span></li><li><span class="n">Mara Half</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Mara Full</span><span class="d"></span><span class="p">400</span></li><li><span class="n">Mshikaki</span><span class="d"></span><span class="p">200</span></li></ul></div></article>
+<article class="menu-block " data-category="soups"><header class="mb-head"><span class="menu-icon">🥣</span><h3>Soups</h3></header><div class="grp"><h4></h4><ul><li><span class="n">Bone Soup</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Chicken Soup</span><span class="d"></span><span class="p">350</span></li></ul></div></article>
+<article class="menu-block wide" data-category="main"><header class="mb-head"><span class="menu-icon">🍖</span><h3>Main Dishes</h3></header><div class="cols3"><div class="grp"><h4>Mbuzi (Goat)</h4><ul><li><span class="n">1kg Mbuzi Choma</span><span class="d"></span><span class="p">1,600</span></li><li><span class="n">1kg Mbuzi Fry</span><span class="d"></span><span class="p">1,600</span></li><li><span class="n">1kg Tumbukiza</span><span class="d"></span><span class="p">1,800</span></li><li><span class="n">Half kg Mbuzi Choma</span><span class="d"></span><span class="p">800</span></li><li><span class="n">Half kg Mbuzi Fry</span><span class="d"></span><span class="p">800</span></li><li><span class="n">Mbuzi Tumbukiza ½ kg</span><span class="d"></span><span class="p">900</span></li></ul></div><div class="grp"><h4>Beef &amp; Pork</h4><ul><li><span class="n">Beef 1kg</span><span class="d"></span><span class="p">1,350</span></li><li><span class="n">Beef ½kg</span><span class="d"></span><span class="p">700</span></li><li><span class="n">1kg Pork Choma</span><span class="d"></span><span class="p">1,400</span></li><li><span class="n">Half Pork Choma/Fry</span><span class="d"></span><span class="p">700</span></li></ul></div><div class="grp"><h4>Chicken</h4><ul><li><span class="n">Full Capon Choma/Fry</span><span class="d"></span><span class="p">1,200</span></li><li><span class="n">Half Capon Choma</span><span class="d"></span><span class="p">600</span></li><li><span class="n">Half Capon Wet/Dry Fry</span><span class="d"></span><span class="p">650</span></li><li><span class="n">Kienyeji Chicken: Full</span><span class="d"></span><span class="p">2,200</span></li><li><span class="n">Kienyeji Chicken: Half</span><span class="d"></span><span class="p">1,100</span></li><li><span class="n">Kuku Bahati Full</span><span class="d"></span><span class="p">2,700</span></li><li><span class="n">Kuku Bahati Half</span><span class="d"></span><span class="p">1,350</span></li></ul></div><div class="grp"><h4>Fish</h4><ul><li><span class="n">Whole Tilapia</span><span class="d"></span><span class="p">700</span></li><li><span class="n">Coconut Fish</span><span class="d"></span><span class="p">750</span></li><li><span class="n">Fish Fillet</span><span class="d"></span><span class="p">700</span></li></ul></div></div></article>
+<article class="menu-block wide featured" data-category="main"><header class="mb-head"><span class="menu-icon">🔥</span><h3>Full Mbuzi</h3></header><div class="fm"><p>The showpiece for big groups and celebrations. Contact the restaurant to arrange.</p><div class="fm-price">KES 22,000</div><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20I%27d%20like%20to%20enquire%20about%20the%20Full%20Mbuzi.">Enquire on WhatsApp ↗</a></div></article>
+<article class="menu-block wide" data-category="accompaniments"><header class="mb-head"><span class="menu-icon">🍽️</span><h3>Accompaniments</h3></header><div class="cols2"><ul><li><span class="n">Chips with Salad</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Chips Masala</span><span class="d"></span><span class="p">250</span></li><li><span class="n">Ugali White</span><span class="d"></span><span class="p">100</span></li><li><span class="n">Ugali Brown</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Mukimo</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Saute</span><span class="d"></span><span class="p">250</span></li><li><span class="n">Potato Wedges / Roast Potatoes</span><span class="d"></span><span class="p">300</span></li></ul><ul><li><span class="n">Mixed Greens</span><span class="d"></span><span class="p">200</span></li><li><span class="n">Cabbages Steamed</span><span class="d"></span><span class="p">150</span></li><li><span class="n">Kachumbari</span><span class="d"></span><span class="p">150</span></li><li><span class="n">Managu</span><span class="d"></span><span class="p">250</span></li><li><span class="n">Spinach</span><span class="d"></span><span class="p">150</span></li></ul></div></article>
+<article class="menu-block wide" data-category="platters"><header class="mb-head"><span class="menu-icon">🍗</span><h3>Platters Corner</h3></header><div class="plats"><div class="platter"><div class="pl-top"><h4>Ideal for 2</h4><span class="pl-price">KES 2,900</span></div><ul><li>½ Capon Choma/Fry</li><li>½ Mbuzi Choma/Fry</li><li>2 Sausages</li><li>2 accompaniments of choice</li></ul></div><div class="platter"><div class="pl-top"><h4>Ideal for 3</h4><span class="pl-price">KES 3,800</span></div><ul><li>¾ Mbuzi Choma/Fry</li><li>¾ Capon Choma/Fry</li><li>3 Beef Sausages</li><li>3 accompaniments of choice</li></ul></div><div class="platter"><div class="pl-top"><h4>Ideal for 4</h4><span class="pl-price">KES 4,300</span></div><ul><li>1kg Mbuzi Choma/Fry</li><li>1 Full Capon Choma/Fry</li><li>4 Beef Sausages</li><li>4 accompaniments of choice</li></ul></div><div class="platter"><div class="pl-top"><h4>Ideal for 6</h4><span class="pl-price">KES 7,500</span></div><ul><li>1.5kg Mbuzi Choma/Fry</li><li>1.5 Capon Choma/Fry</li><li>6 Beef Sausages</li><li>6 accompaniments of choice</li></ul></div></div></article>
+<article class="menu-block wide" data-category="drinks"><header class="mb-head"><span class="menu-icon">🥤</span><h3>Soft Drinks</h3></header><div class="cols2"><ul><li><span class="n">All Sodas</span><span class="d"></span><span class="p">150</span></li><li><span class="n">Mineral Water 1ltr</span><span class="d"></span><span class="p">150</span></li><li><span class="n">Mineral Water ½ltr</span><span class="d"></span><span class="p">100</span></li><li><span class="n">Keringet 1ltr</span><span class="d"></span><span class="p">250</span></li></ul><ul><li><span class="n">Tonic / Soda Water</span><span class="d"></span><span class="p">150</span></li><li><span class="n">Delmonte</span><span class="d"></span><span class="p">450</span></li><li><span class="n">Minute Maid</span><span class="d"></span><span class="p">300</span></li></ul></div></article>
+</div>
 
     <div class="menu-empty" id="menuEmpty">No matching menu categories found. Try another search.</div>
-    <p class="menu-footnote">Menu details and prices are subject to confirmation by Choma Zone Grill. Contact the restaurant for current availability.</p>
+    <div class="menu-cta"><p>Hungry? Ask about today's availability or book a platter.</p><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/254725045572?text=Hello%20Choma%20Zone%20Grill%2C%20I%27d%20like%20to%20order%2Fenquire.">Order on WhatsApp ↗</a></div>
+    <p class="menu-footnote">All prices in Kenya Shillings (KES), as on the printed menu. Prices and availability are subject to change; confirm with Choma Zone Grill.</p>
   </div>
 </section>
 
 <section id="experience">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Make yourself at home</div>
       <h2>THE CHOMA ZONE <span class="orange">EXPERIENCE.</span></h2>
       <p>Come for the food. Stay for the atmosphere.</p>
     </div>
     <div class="experience-grid">
-      <article class="experience-card">
-        <img src="IMG-20261218-WA0038.jpg" alt="Outdoor dining and gazebos">
-        <div class="experience-card-content">
-          <h3>Outdoor Dining</h3>
-          <p>Enjoy your meal in a relaxed outdoor setting.</p>
-        </div>
+      <article class="experience-card reveal" data-num="01">
+        <div class="exp-icon">⛺</div>
+        <h3>Outdoor Dining</h3>
+        <p>Enjoy your meal in a relaxed outdoor setting.</p>
       </article>
-      <article class="experience-card">
-        <img src="IMG-20261218-WA0039.jpg" alt="Bar and drinks">
-        <div class="experience-card-content">
-          <h3>Food & Drinks</h3>
-          <p>Good food and refreshing drinks for your moments together.</p>
-        </div>
+      <article class="experience-card reveal" data-num="02">
+        <div class="exp-icon">🍻</div>
+        <h3>Food &amp; Drinks</h3>
+        <p>Good food and refreshing drinks for your moments together.</p>
       </article>
-      <article class="experience-card">
-        <img src="IMG-20261218-WA0040.jpg" alt="Entertainment and lounge">
-        <div class="experience-card-content">
-          <h3>Entertainment</h3>
-          <p>Enjoy the games, screens and social atmosphere.</p>
-        </div>
+      <article class="experience-card reveal" data-num="03">
+        <div class="exp-icon">🎮</div>
+        <h3>Entertainment</h3>
+        <p>Enjoy the games, screens and social atmosphere.</p>
       </article>
     </div>
   </div>
@@ -385,75 +414,39 @@ footer { padding: 45px 0; background: #080808; border-top: 1px solid var(--line)
 
 <section class="gallery-section" id="gallery">
   <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">A glimpse inside (12 photos)</div>
+    <div class="section-head reveal">
+      <div class="eyebrow">A glimpse inside · 12 photos</div>
       <h2>LIFE AT <span class="orange">CHOMA ZONE.</span></h2>
-      <p>Tap any photo to view it full-screen.</p>
+      <p>Tap any photo to view it full-screen. Swipe or use the arrows to browse.</p>
     </div>
-    <div class="gallery-grid">
-      <button type="button" class="gallery-tile wide" data-caption="Venue Overview 01" data-src="IMG-20261218-WA0032.jpg">
-        <img src="IMG-20261218-WA0032.jpg" alt="Choma Zone Grill photo 01">
-        <span class="gallery-caption">Venue Overview</span>
-      </button>
-      <button type="button" class="gallery-tile" data-caption="Lounge & Screens" data-src="IMG-20261218-WA0035.jpg">
-        <img src="IMG-20261218-WA0035.jpg" alt="Choma Zone Grill photo 02">
-        <span class="gallery-caption">Lounge & Screens</span>
-      </button>
-      <button type="button" class="gallery-tile" data-caption="Courtyard View" data-src="IMG-20261218-WA0037.jpg">
-        <img src="IMG-20261218-WA0037.jpg" alt="Choma Zone Grill photo 03">
-        <span class="gallery-caption">Courtyard View</span>
-      </button>
-      <button type="button" class="gallery-tile" data-caption="Outdoor Seating" data-src="IMG-20261218-WA0038.jpg">
-        <img src="IMG-20261218-WA0038.jpg" alt="Choma Zone Grill photo 04">
-        <span class="gallery-caption">Outdoor Seating</span>
-      </button>
-      <button type="button" class="gallery-tile" data-caption="Bar Counter" data-src="IMG-20261218-WA0039.jpg">
-        <img src="IMG-20261218-WA0039.jpg" alt="Choma Zone Grill photo 05">
-        <span class="gallery-caption">Bar Counter</span>
-      </button>
-      <button type="button" class="gallery-tile" data-caption="Games & Hangout" data-src="IMG-20261218-WA0040.jpg">
-        <img src="IMG-20261218-WA0040.jpg" alt="Choma Zone Grill photo 06">
-        <span class="gallery-caption">Games & Hangout</span>
-      </button>
-      <button type="button" class="gallery-tile" data-caption="Dining Space" data-src="IMG-20261218-WA0041.jpg">
-        <img src="IMG-20261218-WA0041.jpg" alt="Choma Zone Grill photo 07">
-        <span class="gallery-caption">Dining Space</span>
-      </button>
-      <button type="button" class="gallery-tile" data-caption="Grill & Patio" data-src="IMG-20261218-WA0042.jpg">
-        <img src="IMG-20261218-WA0042.jpg" alt="Choma Zone Grill photo 08">
-        <span class="gallery-caption">Grill & Patio</span>
-      </button>
-      <button type="button" class="gallery-tile" data-caption="VIP Booths" data-src="IMG-20261218-WA0043.jpg">
-        <img src="IMG-20261218-WA0043.jpg" alt="Choma Zone Grill photo 09">
-        <span class="gallery-caption">VIP Booths</span>
-      </button>
-      <button type="button" class="gallery-tile" data-caption="Evening Vibe" data-src="IMG-20261218-WA0046.jpg">
-        <img src="IMG-20261218-WA0046.jpg" alt="Choma Zone Grill photo 10">
-        <span class="gallery-caption">Evening Vibe</span>
-      </button>
-      <button type="button" class="gallery-tile" data-caption="Garden Walk" data-src="IMG-20261218-WA0047.jpg">
-        <img src="IMG-20261218-WA0047.jpg" alt="Choma Zone Grill photo 11">
-        <span class="gallery-caption">Garden Walk</span>
-      </button>
-      <button type="button" class="gallery-tile wide" data-caption="Choma Zone Nightlife" data-src="IMG-20261218-WA0048.jpg">
-        <img src="IMG-20261218-WA0048.jpg" alt="Choma Zone Grill photo 12">
-        <span class="gallery-caption">Choma Zone Nightlife</span>
-      </button>
+    <div class="gallery-grid" id="galleryGrid">
+      <button type="button" class="gallery-tile wide" data-caption="Venue Overview"><img loading="lazy" src="IMG-20261218-WA0032.jpg" alt="Venue overview"><span class="gallery-caption">Venue Overview</span></button>
+      <button type="button" class="gallery-tile" data-caption="Lounge & Screens"><img loading="lazy" src="IMG-20261218-WA0035.jpg" alt="Lounge and screens"><span class="gallery-caption">Lounge &amp; Screens</span></button>
+      <button type="button" class="gallery-tile" data-caption="Courtyard View"><img loading="lazy" src="IMG-20261218-WA0037.jpg" alt="Courtyard view"><span class="gallery-caption">Courtyard View</span></button>
+      <button type="button" class="gallery-tile" data-caption="Outdoor Seating"><img loading="lazy" src="IMG-20261218-WA0038.jpg" alt="Outdoor seating"><span class="gallery-caption">Outdoor Seating</span></button>
+      <button type="button" class="gallery-tile" data-caption="Bar Counter"><img loading="lazy" src="IMG-20261218-WA0039.jpg" alt="Bar counter"><span class="gallery-caption">Bar Counter</span></button>
+      <button type="button" class="gallery-tile" data-caption="Games & Hangout"><img loading="lazy" src="IMG-20261218-WA0040.jpg" alt="Games and hangout area"><span class="gallery-caption">Games &amp; Hangout</span></button>
+      <button type="button" class="gallery-tile" data-caption="Dining Space"><img loading="lazy" src="IMG-20261218-WA0041.jpg" alt="Dining space"><span class="gallery-caption">Dining Space</span></button>
+      <button type="button" class="gallery-tile" data-caption="Grill & Patio"><img loading="lazy" src="IMG-20261218-WA0042.jpg" alt="Grill and patio"><span class="gallery-caption">Grill &amp; Patio</span></button>
+      <button type="button" class="gallery-tile" data-caption="VIP Booths"><img loading="lazy" src="IMG-20261218-WA0043.jpg" alt="VIP booths"><span class="gallery-caption">VIP Booths</span></button>
+      <button type="button" class="gallery-tile" data-caption="Evening Vibe"><img loading="lazy" src="IMG-20261218-WA0046.jpg" alt="Evening vibe"><span class="gallery-caption">Evening Vibe</span></button>
+      <button type="button" class="gallery-tile" data-caption="Garden Walk"><img loading="lazy" src="IMG-20261218-WA0047.jpg" alt="Garden walk"><span class="gallery-caption">Garden Walk</span></button>
+      <button type="button" class="gallery-tile wide" data-caption="Choma Zone Nightlife"><img loading="lazy" src="IMG-20261218-WA0048.jpg" alt="Nightlife at Choma Zone"><span class="gallery-caption">Choma Zone Nightlife</span></button>
     </div>
   </div>
 </section>
 
 <section class="entertainment">
   <div class="container">
-    <div class="section-head center">
+    <div class="section-head center reveal">
       <div class="eyebrow">More reasons to visit</div>
       <h2>EAT. RELAX. <span class="orange">ENJOY.</span></h2>
       <p>Bring your friends, enjoy the atmosphere and make the most of your time at Choma Zone Grill.</p>
     </div>
-    <div class="entertainment-points">
+    <div class="entertainment-points reveal">
       <span>Great Food</span>
       <span>Good Company</span>
-      <span>Games & Entertainment</span>
+      <span>Games &amp; Entertainment</span>
       <span>Relaxed Atmosphere</span>
     </div>
   </div>
@@ -461,30 +454,27 @@ footer { padding: 45px 0; background: #080808; border-top: 1px solid var(--line)
 
 <section id="contact">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Come through</div>
       <h2>FIND <span class="orange">CHOMA ZONE GRILL.</span></h2>
       <p>We look forward to welcoming you.</p>
     </div>
-    <div class="contact-grid">
+    <div class="contact-grid reveal">
       <div class="contact-card">
         <h3>Let's Connect.</h3>
         <div class="contact-line"><strong>Location</strong>Moi Avenue Road, Naivasha, Kenya</div>
-        <div class="contact-line"><strong>Phone / WhatsApp</strong><a href="https://wa.me/254725045572" target="_blank">+254 725 045 572</a></div>
+        <div class="contact-line"><strong>Call</strong><a href="tel:+254712999903">0712 999 903</a></div>
+        <div class="contact-line"><strong>WhatsApp</strong><a href="https://wa.me/254725045572" target="_blank" rel="noopener">+254 725 045 572</a></div>
+        <div class="contact-line"><strong>Social</strong>TikTok · Facebook · Instagram: @grillchomazonenaivasha</div>
         <div class="contact-line"><strong>Email</strong><a href="mailto:gregoryngemu2019@gmail.com">gregoryngemu2019@gmail.com</a></div>
         <div class="contact-line"><strong>Experience</strong>Food, drinks and entertainment</div>
         <div class="contact-actions">
-          <a href="https://wa.me/254725045572" target="_blank" class="btn btn-primary">WhatsApp Us ↗</a>
-          <a href="mailto:gregoryngemu2019@gmail.com" class="btn btn-outline">Send Email</a>
+          <a href="https://wa.me/254725045572" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp Us ↗</a>
+          <a href="tel:+254712999903" class="btn btn-outline">Call</a>
+          <a href="mailto:gregoryngemu2019@gmail.com" class="btn btn-outline">Email</a>
         </div>
       </div>
-      <iframe
-        class="map-frame"
-        src="https://www.google.com/maps?q=Choma%20Zone%20Grill%20Naivasha&output=embed"
-        loading="lazy"
-        allowfullscreen
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
+      <iframe class="map-frame" title="Map to Choma Zone Grill, Naivasha" src="https://www.google.com/maps?q=Choma%20Zone%20Grill%20Naivasha&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 </section>
@@ -494,14 +484,8 @@ footer { padding: 45px 0; background: #080808; border-top: 1px solid var(--line)
 <footer>
   <div class="container footer-content">
     <div>
-      <a href="#home" class="brand">
-        CHOMA <span>ZONE GRILL</span>
-        <small>REAL FLAVOR. REAL FIRE. REAL GOOD.</small>
-      </a>
-      <p class="footer-text">
-        © <span id="year"></span> Choma Zone Grill. All rights reserved.<br>
-        Website concept by explorewithKairu.
-      </p>
+      <a href="#home" class="brand">CHOMA <span>ZONE GRILL</span><small>REAL FLAVOR. REAL FIRE. REAL GOOD.</small></a>
+      <p class="footer-text">© <span id="year"></span> Choma Zone Grill. All rights reserved.<br>Website concept by explorewithKairu.</p>
     </div>
     <div class="footer-links">
       <a href="#home">HOME</a>
@@ -512,74 +496,128 @@ footer { padding: 45px 0; background: #080808; border-top: 1px solid var(--line)
   </div>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/254725045572" target="_blank" aria-label="Chat with Choma Zone Grill on WhatsApp">
-  <span>●</span> CHAT WITH US
-</a>
+<a class="whatsapp" href="https://wa.me/254725045572" target="_blank" rel="noopener" aria-label="Chat with Choma Zone Grill on WhatsApp"><i></i> CHAT WITH US</a>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
   <div class="lightbox-inner">
     <img id="lightboxImg" src="" alt="">
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
     <div class="lightbox-bar">
-      <span id="lightboxCaption"></span>
-      <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+      <span><span id="lightboxCaption"></span> · <span id="lightboxCount"></span></span>
+      <button type="button" class="lb-btn" id="lightboxClose">Close ✕</button>
     </div>
   </div>
 </div>
 
 <script>
-function toggleMenu() { document.getElementById("navLinks").classList.toggle("show"); }
-function closeMenu() { document.getElementById("navLinks").classList.remove("show"); }
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-const tabs = document.querySelectorAll(".menu-tab");
-const cards = document.querySelectorAll(".menu-card");
-const search = document.getElementById("menuSearch");
-const emptyMessage = document.getElementById("menuEmpty");
-let activeCategory = "all";
-
-function filterMenu() {
-  const query = search.value.toLowerCase().trim();
-  let visibleCount = 0;
-  cards.forEach(card => {
-    const category = card.dataset.category;
-    const text = card.innerText.toLowerCase();
-    const visible = (activeCategory === "all" || category === activeCategory) && text.includes(query);
-    card.style.display = visible ? "block" : "none";
-    if (visible) visibleCount++;
+  /* Header + mobile nav */
+  const header = $("#siteHeader"), nav = $("#navLinks"), toggle = $("#menuToggle");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 30);
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("show");
+    toggle.setAttribute("aria-expanded", open);
   });
-  emptyMessage.style.display = visibleCount === 0 ? "block" : "none";
-}
+  $$("a", nav).forEach(a => a.addEventListener("click", () => { nav.classList.remove("show"); toggle.setAttribute("aria-expanded", false); }));
 
-tabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    tabs.forEach(item => item.classList.remove("active"));
-    tab.classList.add("active");
-    activeCategory = tab.dataset.category;
+  /* Active nav link on scroll */
+  const links = $$(".nav-links a:not(.nav-button)");
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ["home", "about", "menu", "experience", "gallery"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+  /* Reveal on scroll */
+  const rv = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { threshold: .12 });
+  $$(".reveal").forEach(el => rv.observe(el));
+
+  /* Embers in hero */
+  const embers = $("#embers");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement("span");
+      s.className = "ember";
+      s.style.left = (45 + Math.random() * 55) + "%";
+      s.style.animationDuration = (6 + Math.random() * 8) + "s";
+      s.style.animationDelay = (Math.random() * 8) + "s";
+      s.style.width = s.style.height = (3 + Math.random() * 5) + "px";
+      embers.appendChild(s);
+    }
+  }
+
+  /* Menu filter + search */
+  const tabs = $$(".menu-tab"), blocks = $$(".menu-block"), search = $("#menuSearch"), empty = $("#menuEmpty");
+  let cat = "all";
+  function filterMenu() {
+    const q = search.value.toLowerCase().trim();
+    let n = 0;
+    blocks.forEach(b => {
+      const inCat = cat === "all" || b.dataset.category === cat;
+      const titleHit = $("h3", b).textContent.toLowerCase().includes(q);
+      let any = false;
+      $$("li, .platter", b).forEach(u => {
+        const hit = !q || titleHit || u.textContent.toLowerCase().includes(q);
+        u.hidden = !hit;
+        if (hit) any = true;
+      });
+      $$(".grp", b).forEach(g => { g.hidden = !$$("li", g).some(l => !l.hidden); });
+      const show = inCat && (any || (!q));
+      b.classList.toggle("hidden", !show);
+      if (show) n++;
+    });
+    empty.style.display = n ? "none" : "block";
+    empty.textContent = "No matching menu items found. Try another search.";
+  }
+  tabs.forEach(t => t.addEventListener("click", () => {
+    tabs.forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    cat = t.dataset.category;
     filterMenu();
+  }));
+  search.addEventListener("input", filterMenu);
+
+  /* Gallery + lightbox with prev/next, keys, swipe */
+  const tiles = $$(".gallery-tile");
+  tiles.forEach(t => $("img", t).addEventListener("error", () => t.classList.add("broken")));
+  const lb = $("#lightbox"), lbImg = $("#lightboxImg"), lbCap = $("#lightboxCaption"), lbCount = $("#lightboxCount");
+  let idx = 0;
+  function show(i) {
+    idx = (i + tiles.length) % tiles.length;
+    const t = tiles[idx], img = $("img", t);
+    lbImg.src = img.getAttribute("src");
+    lbImg.alt = t.dataset.caption;
+    lbCap.textContent = t.dataset.caption;
+    lbCount.textContent = (idx + 1) + " / " + tiles.length;
+  }
+  function open(i) { show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+  function close() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+  tiles.forEach((t, i) => t.addEventListener("click", () => open(i)));
+  $("#lightboxClose").addEventListener("click", close);
+  $("#lbPrev").addEventListener("click", () => show(idx - 1));
+  $("#lbNext").addEventListener("click", () => show(idx + 1));
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(idx - 1);
+    if (e.key === "ArrowRight") show(idx + 1);
   });
-});
-
-search.addEventListener("input", filterMenu);
-
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightboxImg");
-const lightboxCaption = document.getElementById("lightboxCaption");
-const lightboxClose = document.getElementById("lightboxClose");
-
-document.querySelectorAll(".gallery-tile").forEach(tile => {
-  tile.addEventListener("click", () => {
-    lightboxImg.src = tile.dataset.src;
-    lightboxImg.alt = tile.dataset.caption;
-    lightboxCaption.textContent = tile.dataset.caption;
-    lightbox.classList.add("open");
+  let sx = 0;
+  lbImg.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  lbImg.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
   });
-});
 
-function closeLightbox() { lightbox.classList.remove("open"); }
-lightboxClose.addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
-
-document.getElementById("year").textContent = new Date().getFullYear();
+  $("#year").textContent = new Date().getFullYear();
+})();
 </script>
 
 </body>
